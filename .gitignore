@@ -1,0 +1,6 @@
+# Build artifacts
+minidocker
+src/*.o
+
+# Rootfs (too large for git, downloaded via setup script)
+rootfs/
