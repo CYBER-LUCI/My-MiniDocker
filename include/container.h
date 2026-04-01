@@ -50,16 +50,16 @@
 typedef struct container_config {
     char    hostname[64];         
     char    rootfs[MAX_PATH_LEN]; 
-    char   *command;                /* Command to execute inside container   */
-    char   *args[MAX_ARGS];         /* Argument vector for execvp           */
-    int     argc;                   /* Number of arguments                  */
-    int     cpu_percent;            /* CPU limit (1-100, % of one core)     */
-    long    memory_limit_mb;        /* Memory limit in megabytes            */
-    char    container_id[MAX_ID_LEN]; /* Unique container ID                */
-    char    bridge_name[32];        /* Host bridge interface name           */
-    char    container_ip[32];       /* IP address for container             */
-    char    bridge_ip[32];          /* IP address for bridge (host side)    */
-    int     pipe_fd[2];             /* Pipe for parent-child sync           */
+    char   *command;                
+    char   *args[MAX_ARGS];       
+    int     argc;                
+    int     cpu_percent;            
+    long    memory_limit_mb;      
+    char    container_id[MAX_ID_LEN];
+    char    bridge_name[32];        
+    char    container_ip[32];       
+    char    bridge_ip[32];
+    int     pipe_fd[2];
 } container_config;
 
 static inline void generate_container_id(char *buf, size_t len) {

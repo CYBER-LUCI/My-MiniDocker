@@ -11,7 +11,7 @@ static int write_file(const char *path, const char *value) {
         return -1;
     }
     if (fprintf(fp, "%s", value) < 0) {
-        LOG_ERROR("Write failed for %s: %s", path, strerror(errno));    /* Assign container PID to this cgroup */
+        LOG_ERROR("Write failed for %s: %s", path, strerror(errno));
 
         fclose(fp);
         return -1;

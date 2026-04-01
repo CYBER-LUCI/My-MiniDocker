@@ -81,7 +81,6 @@ int container_start(container_config *config) {
         return -1;
     }
 
-    /* Parent sets up cgroups */
     if (cgroup_create(config, child_pid) != 0) {
         LOG_WARN("Cgroup setup failed -- container will run without resource limits");
     }

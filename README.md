@@ -16,22 +16,22 @@ A lightweight container runtime written in **C** that demonstrates core containe
 
 ```
 mini_docker/
-├── Makefile                 # Build system
-├── README.md                # This file
-├── setup_rootfs.sh          # Download Alpine Linux rootfs
+├── Makefile
+├── README.md
+├── setup_rootfs.sh
 ├── include/
-│   ├── container.h          # Shared structs, constants, log macros
-│   ├── namespace.h          # Namespace function declarations
-│   ├── cgroup.h             # Cgroup function declarations
-│   ├── network.h            # Network function declarations
-│   └── filesystem.h         # Filesystem function declarations
+│   ├── container.h
+│   ├── namespace.h
+│   ├── cgroup.h
+│   ├── network.h
+│   └── filesystem.h
 ├── src/
-│   ├── main.c               # CLI entry point & argument parsing
-│   ├── namespace.c          # clone() with namespace flags, parent-child sync
-│   ├── cgroup.c             # cgroups v2 CPU, memory, PID limits
-│   ├── network.c            # Bridge, veth pairs, NAT/iptables
-│   └── filesystem.c         # pivot_root, proc/sys/dev mounts
-└── rootfs/                  # Alpine Linux rootfs (created by setup script)
+│   ├── main.c
+│   ├── namespace.c
+│   ├── cgroup.c
+│   ├── network.c
+│   └── filesystem.c
+└── rootfs/
 ```
 
 ## 🏗️ Architecture
@@ -84,7 +84,6 @@ mini_docker/
 - **iptables** package
 
 ```bash
-# Install prerequisites (Ubuntu/Debian)
 sudo apt update
 sudo apt install -y gcc make wget iproute2 iptables
 ```
@@ -92,13 +91,10 @@ sudo apt install -y gcc make wget iproute2 iptables
 ### Build & Run
 
 ```bash
-# 1. Build
 make
 
-# 2. Download Alpine Linux rootfs (~3 MB)
 make setup
 
-# 3. Run a container!
 sudo ./minidocker run /bin/sh
 ```
 
@@ -119,16 +115,12 @@ Options:
 ### Examples
 
 ```bash
-# Basic shell
 sudo ./minidocker run /bin/sh
 
-# Custom hostname with resource limits
 sudo ./minidocker run --cpu 25 --memory 128 --hostname alpine /bin/sh
 
-# Custom IP address
 sudo ./minidocker run --ip 10.0.0.3 /bin/sh
 
-# Run a specific command
 sudo ./minidocker run /bin/sh -c "echo Hello from container!"
 ```
 
@@ -137,28 +129,21 @@ sudo ./minidocker run /bin/sh -c "echo Hello from container!"
 Once inside the container shell:
 
 ```bash
-# Check hostname
 hostname
 
-# Verify PID isolation (you should be PID 1!)
 echo $$
 ps aux
 
-# Check network
 ip addr
 ip route
 
-# Ping the host bridge
 ping -c 3 10.0.0.1
 
-# Ping the internet (if NAT is working)
 ping -c 3 8.8.8.8
 
-# Check cgroup limits (from host in another terminal)
 cat /sys/fs/cgroup/minidk_*/cpu.max
 cat /sys/fs/cgroup/minidk_*/memory.max
 
-# Exit the container
 exit
 ```
 
@@ -222,7 +207,6 @@ sudo apt install -y iproute2 iptables
 → Check if your system uses cgroups v2:
 ```bash
 stat -fc %T /sys/fs/cgroup/
-# Should print: cgroup2fs
 ```
 
 ### Leftover network interfaces after crash

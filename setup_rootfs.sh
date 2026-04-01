@@ -13,18 +13,15 @@ echo "  │       MiniDocker Rootfs Setup Script                 │"
 echo "  └──────────────────────────────────────────────────────┘"
 echo ""
 
-# Check if rootfs already exists
 if [ -d "$ROOTFS_DIR" ] && [ -f "$ROOTFS_DIR/bin/sh" ]; then
     echo "  ✔  Rootfs already exists at ./$ROOTFS_DIR"
     echo "     To re-download, remove it first: rm -rf $ROOTFS_DIR"
     exit 0
 fi
 
-# Create rootfs directory
 echo "  ▶  Creating rootfs directory..."
 mkdir -p "$ROOTFS_DIR"
 
-# Download Alpine rootfs
 echo "  ▶  Downloading Alpine Linux v${ALPINE_RELEASE} (${ARCH})..."
 echo "     URL: $ALPINE_URL"
 echo ""
@@ -40,19 +37,16 @@ fi
 
 echo ""
 
-# Extract
 echo "  ▶  Extracting rootfs..."
 cd "$ROOTFS_DIR"
 tar xzf "$TARBALL"
 rm -f "$TARBALL"
 cd ..
 
-# Copy DNS resolver config so container can resolve hostnames
 echo "  ▶  Configuring DNS resolver..."
 if [ -f /etc/resolv.conf ]; then
     cp /etc/resolv.conf "$ROOTFS_DIR/etc/resolv.conf"
 else
-    # Fallback to Google DNS
     echo "nameserver 8.8.8.8" > "$ROOTFS_DIR/etc/resolv.conf"
     echo "nameserver 8.8.4.4" >> "$ROOTFS_DIR/etc/resolv.conf"
 fi

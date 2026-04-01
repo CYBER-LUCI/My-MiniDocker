@@ -1,21 +1,10 @@
 #!/bin/bash
-# ============================================================================
-#  MiniDocker — Namespace Isolation Demo
-#  demo_isolation.sh — Proves container creates isolated spaces
-# ============================================================================
-#
-#  This script demonstrates that MiniDocker creates REAL namespace isolation
-#  by comparing the host and container environments side-by-side.
-#
-#  Run: sudo bash demo_isolation.sh
-# ============================================================================
 
 set -e
 
 MINIDOCKER="./minidocker"
 DEMO_LOG="demo_output.txt"
 
-# Colors for terminal output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 CYAN='\033[0;36m'
@@ -39,7 +28,6 @@ header() {
     echo ""
 }
 
-# Check prerequisites
 if [ "$(id -u)" -ne 0 ]; then
     echo -e "${RED}ERROR: This demo must be run as root (sudo)${RESET}"
     echo "  Try: sudo bash demo_isolation.sh"
@@ -58,9 +46,6 @@ fi
 
 header
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  TEST 1: PID Namespace Isolation
-# ─────────────────────────────────────────────────────────────────────────────
 echo -e "${BOLD}${YELLOW}▶ TEST 1: PID NAMESPACE ISOLATION${RESET}"
 echo -e "  The container should see PID 1 as its own process, not the host's."
 echo ""
@@ -82,9 +67,6 @@ echo -e "  ${CYAN}        ${RESET} Container sees only ~${CONTAINER_PS:-1} proce
 
 separator
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  TEST 2: UTS Namespace Isolation (Hostname)
-# ─────────────────────────────────────────────────────────────────────────────
 echo -e "${BOLD}${YELLOW}▶ TEST 2: UTS NAMESPACE ISOLATION (Hostname)${RESET}"
 echo -e "  Container gets its OWN hostname, separate from the host."
 echo ""
@@ -101,9 +83,6 @@ echo -e "  ${CYAN}✔ PROOF:${RESET} Host='${HOST_HOSTNAME}' vs Container='${CON
 
 separator
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  TEST 3: Mount Namespace Isolation (Filesystem)
-# ─────────────────────────────────────────────────────────────────────────────
 echo -e "${BOLD}${YELLOW}▶ TEST 3: MOUNT NAMESPACE ISOLATION (Filesystem)${RESET}"
 echo -e "  Container has its OWN root filesystem (Alpine Linux), separate from host."
 echo ""
@@ -128,9 +107,6 @@ echo -e "  ${CYAN}        ${RESET} Completely different root filesystems!"
 
 separator
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  TEST 4: Network Namespace Isolation
-# ─────────────────────────────────────────────────────────────────────────────
 echo -e "${BOLD}${YELLOW}▶ TEST 4: NETWORK NAMESPACE ISOLATION${RESET}"
 echo -e "  Container has its own network interfaces and IP address."
 echo ""
@@ -152,9 +128,6 @@ echo -e "  ${CYAN}        ${RESET} completely separate from host networking!"
 
 separator
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  TEST 5: IPC Namespace Isolation
-# ─────────────────────────────────────────────────────────────────────────────
 echo -e "${BOLD}${YELLOW}▶ TEST 5: FILE ISOLATION — Host files NOT visible${RESET}"
 echo -e "  Files created on the host should NOT be visible inside the container."
 echo ""
@@ -175,9 +148,6 @@ rm -f "$PROOF_FILE"
 
 separator
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  SUMMARY
-# ─────────────────────────────────────────────────────────────────────────────
 echo -e "${BOLD}${GREEN}╔═══════════════════════════════════════════════════════════════╗${RESET}"
 echo -e "${BOLD}${GREEN}║                    ISOLATION SUMMARY                          ║${RESET}"
 echo -e "${BOLD}${GREEN}╠═══════════════════════════════════════════════════════════════╣${RESET}"
