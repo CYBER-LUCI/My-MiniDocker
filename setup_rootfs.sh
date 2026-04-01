@@ -1,9 +1,3 @@
-#!/bin/bash
-# ============================================================================
-#  MiniDocker — Setup Script
-#  Downloads and extracts Alpine Linux mini rootfs for use as container base
-# ============================================================================
-
 set -e
 
 ROOTFS_DIR="rootfs"

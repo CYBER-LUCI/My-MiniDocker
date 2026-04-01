@@ -1,10 +1,3 @@
-/*
- * ============================================================================
- *  MiniDocker — Lightweight Container Runtime
- *  container.h — Shared data structures, constants, and utility macros
- * ============================================================================
- */
-
 #ifndef CONTAINER_H
 #define CONTAINER_H
 
@@ -16,7 +9,6 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-/* Log macros — plain text */
 #define LOG_INFO(fmt, ...) \
     fprintf(stdout, "  [INFO]    " fmt "\n", ##__VA_ARGS__)
 
@@ -37,10 +29,7 @@
                     "  %s\n" \
                     "=============================================================\n", title)
 
-/* ──────────────────────────────────────────────────────────────────────────── *
- *  Constants
- * ──────────────────────────────────────────────────────────────────────────── */
-#define CONTAINER_STACK_SIZE    (1024 * 1024)   /* 1 MB stack for cloned child  */
+#define CONTAINER_STACK_SIZE    (1024 * 1024)
 #define MAX_ID_LEN              32
 #define MAX_PATH_LEN            512
 #define MAX_CMD_LEN             1024
@@ -56,15 +45,11 @@
 #define SUBNET_CIDR             "10.0.0.0/24"
 #define SUBNET_MASK             "/24"
 
-/* Cgroup base path (cgroups v2 unified) */
 #define CGROUP_ROOT             "/sys/fs/cgroup"
 
-/* ──────────────────────────────────────────────────────────────────────────── *
- *  Container Configuration Structure
- * ──────────────────────────────────────────────────────────────────────────── */
 typedef struct container_config {
-    char    hostname[64];           /* Container hostname (UTS namespace)    */
-    char    rootfs[MAX_PATH_LEN];   /* Absolute path to rootfs directory    */
+    char    hostname[64];         
+    char    rootfs[MAX_PATH_LEN]; 
     char   *command;                /* Command to execute inside container   */
     char   *args[MAX_ARGS];         /* Argument vector for execvp           */
     int     argc;                   /* Number of arguments                  */
@@ -77,14 +62,10 @@ typedef struct container_config {
     int     pipe_fd[2];             /* Pipe for parent-child sync           */
 } container_config;
 
-/* ──────────────────────────────────────────────────────────────────────────── *
- *  Utility: Generate a short random container ID
- * ──────────────────────────────────────────────────────────────────────────── */
 static inline void generate_container_id(char *buf, size_t len) {
     const char charset[] = "abcdef0123456789";
     FILE *f = fopen("/dev/urandom", "r");
     if (!f) {
-        /* Fallback to pid-based ID */
         snprintf(buf, len, "%x", getpid());
         return;
     }
@@ -99,9 +80,6 @@ static inline void generate_container_id(char *buf, size_t len) {
     fclose(f);
 }
 
-/* ──────────────────────────────────────────────────────────────────────────── *
- *  Utility: Run a shell command and check result
- * ──────────────────────────────────────────────────────────────────────────── */
 static inline int run_cmd(const char *cmd) {
     int ret = system(cmd);
     if (ret != 0) {
@@ -110,11 +88,10 @@ static inline int run_cmd(const char *cmd) {
     return ret;
 }
 
-/* Silent version — no logging */
 static inline int run_cmd_quiet(const char *cmd) {
     char quiet_cmd[MAX_CMD_LEN + 32];
     snprintf(quiet_cmd, sizeof(quiet_cmd), "%s >/dev/null 2>&1", cmd);
     return system(quiet_cmd);
 }
 
-#endif /* CONTAINER_H */
+#endif
